@@ -22,11 +22,93 @@
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
+/* --- NOVOS ESTILOS PARA OS CARDS DE GERENCIAMENTO --- */
+
+.managementList {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+  /* Cria um grid de cards */
+  grid-template-columns: 1fr; 
+}
+
+.managementCard {
+  background-color: var(--list-item-bg);
+  padding: 1.2rem;
+  border-radius: 8px;
+  border-left: 5px solid var(--primary-color);
+  box-shadow: 0 2px 8px var(--shadow-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  
+  /* Flexbox para separar conteúdo e botões */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Alinha no topo */
+  gap: 1rem;
+  word-break: break-word; /* Evita que o texto quebre o layout */
+}
+
+.managementCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px var(--shadow-color-light);
+}
+
+.cardDetails {
+  flex-grow: 1; /* Ocupa o espaço disponível */
+  line-height: 1.6;
+}
+
+.cardDetails strong {
+  font-size: 1.15rem;
+  color: var(--text-color);
+  margin-bottom: 0.25rem;
+  display: inline-block;
+}
+
+.cardDetails .description {
+  font-size: 0.9rem;
+  color: var(--text-color-muted);
+  font-style: italic;
+}
+
+.cardDetails .meta {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  margin-top: 0.5rem;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column; /* Empilha os botões verticalmente */
+  gap: 0.6rem;
+  flex-shrink: 0; /* Impede que os botões encolham */
+  align-items: flex-end; /* Alinha os botões à direita */
+}
+
+
+/* --- RESPONSIVIDADE --- */
+
 @media (max-width: 768px) {
   .chartsContainer {
-    grid-template-columns: 1fr; /* Coluna única em telas menores */
+    grid-template-columns: 1fr;
   }
   .chartWrapper {
     padding: 0.8rem;
+  }
+}
+
+@media (max-width: 500px) {
+  /* Em telas muito pequenas, empilha o conteúdo e os botões */
+  .managementCard {
+    flex-direction: column;
+    align-items: stretch; /* Faz os botões ocuparem a largura total */
+  }
+
+  .cardActions {
+    flex-direction: row; /* Botões ficam lado a lado */
+    flex-wrap: wrap;
+    justify-content: flex-start; /* Alinha à esquerda no mobile */
   }
 }

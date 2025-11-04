@@ -1,10 +1,12 @@
 // smartlab-frontend/src/components/dashboard/AdminDashboard.js
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Bar, Line } from 'react-chartjs-2';
 import BookingList from '../ui/BookingList';
 import LaboratoryForm from '../forms/LaboratoryForm';
 import PeripheralForm from '../forms/PeripheralForm';
 import EmptyState from '../ui/EmptyState';
+import Modal from '../ui/Modal';
+import ConfirmModal from '../ui/ConfirmModal';
 import commonStyles from '../../styles/Common.module.css';
 import styles from './AdminDashboard.module.css';
 
@@ -20,6 +22,7 @@ const AdminDashboard = ({
   theme
 }) => {
 
+  // Desestruturação de props
   const {
     stats,
     analyticsData,
@@ -29,7 +32,7 @@ const AdminDashboard = ({
     upcomingBookings,
     allLaboratories,
   } = dataProps;
-  const { handleApproveRejectBooking, handleDeleteBooking } = actionProps;
+  const { handleApproveRejectBooking, handleDeleteBooking: handleDeleteBookingFromActions } = actionProps;
   const {
     showManageLabs, setShowManageLabs,
     showManagePeripherals, setShowManagePeripherals,
@@ -43,7 +46,7 @@ const AdminDashboard = ({
     handleDeleteLab,
     handleViewPeripherals,
     handleCreateOrUpdatePeripheral,
-    handleDeletePeripheral,
+    handleDeletePeripheral
   } = adminProps;
   const {
     showAnalyticsSection, setShowAnalyticsSection,
@@ -53,7 +56,7 @@ const AdminDashboard = ({
   } = uiState;
   const { collapseIcon, expandIcon } = icons;
 
-
+  // Lógica dos Gráficos (Dados)
   const { bookingsOverTimeData, labPopularityData } = useMemo(() => {
     let bookingsOverTimeData = null;
     if (analyticsData?.bookingsOverTime) {
@@ -70,7 +73,6 @@ const AdminDashboard = ({
         }),
       };
     }
-
     let labPopularityData = null;
     if (analyticsData?.labPopularity) {
       const barColors = [ 'rgba(47, 128, 237, 0.7)', 'rgba(39, 174, 96, 0.7)', 'rgba(242, 153, 74, 0.7)', 'rgba(235, 87, 87, 0.7)', 'rgba(155, 81, 224, 0.7)', 'rgba(86, 204, 242, 0.7)', ];
@@ -83,28 +85,196 @@ const AdminDashboard = ({
     return { bookingsOverTimeData, labPopularityData };
   }, [analyticsData]);
 
-  // ***** INÍCIO DA CORREÇÃO *****
-  // Removemos 'getComputedStyle' e usamos o 'theme' prop diretamente.
+  // Lógica dos Gráficos (Cores)
   const chartColors = useMemo(() => {
     if (theme === 'dark') {
       return {
-        textColor: '#E5E7EB', // Cor do texto no modo escuro (de index.css)
-        gridColor: '#374151', // Cor da grade no modo escuro (de index.css)
+        textColor: '#E5E7EB',
+        gridColor: '#374151',
       };
     }
-    
-    // Padrão para o modo claro
     return {
-      textColor: '#1F2933', // Cor do texto no modo claro (de index.css)
-      gridColor: 'rgba(0, 0, 0, 0.05)', // Cor da grade no modo claro (de index.css)
+      textColor: '#1F2933',
+      gridColor: 'rgba(0, 0, 0, 0.05)',
     };
-  }, [theme]); // Depende apenas do 'theme' prop
-  // ***** FIM DA CORREÇÃO *****
+  }, [theme]);
+
+  // Funções de salvar formulários (para fechar modais)
+  const onSaveLab = async (labData) => {
+    await handleCreateOrUpdateLab(labData);
+    setShowLabForm(false);
+  };
+
+  const onSavePeripheral = async (peripheralData) => {
+    await handleCreateOrUpdatePeripheral(peripheralData);
+    setShowPeripheralForm(false);
+  };
+
+  const closePeripheralModal = () => {
+    setShowManagePeripherals(false);
+    setCurrentLaboratory(null);
+  }
+
+  // Estado e Funções para o Modal de Confirmação
+  const [confirmModalState, setConfirmModalState] = useState({
+    isOpen: false,
+    title: '',
+    message: '',
+    onConfirm: () => {},
+  });
+
+  const showConfirmModal = (title, message, onConfirm) => {
+    setConfirmModalState({ isOpen: true, title, message, onConfirm });
+  };
+
+  const closeConfirmModal = () => {
+    setConfirmModalState({ isOpen: false, title: '', message: '', onConfirm: () => {} });
+  };
+
+  const handleConfirmAction = () => {
+    if (confirmModalState.onConfirm) {
+      confirmModalState.onConfirm();
+    }
+    closeConfirmModal();
+  };
+
+  // Funções intermediárias que abrem o modal
+  const promptDeleteLab = (lab) => {
+    showConfirmModal(
+      'Desativar Laboratório?',
+      `Tem certeza que deseja desativar o laboratório "${lab.name}"?\nIsso o tornará indisponível para novos agendamentos.`,
+      () => handleDeleteLab(lab.id)
+    );
+  };
+
+  const promptDeletePeripheral = (peripheral) => {
+    showConfirmModal(
+      'Desativar Periférico?',
+      `Tem certeza que deseja desativar o periférico "${peripheral.name}"?`,
+      () => handleDeletePeripheral(peripheral.id)
+    );
+  };
+  
+  const promptDeleteBooking = (bookingId) => {
+    showConfirmModal(
+      'Deletar Agendamento?',
+      'Tem certeza que deseja deletar este agendamento permanentemente? Esta ação não pode ser desfeita.',
+      () => handleDeleteBookingFromActions(bookingId) 
+    );
+  };
 
 
   return (
     <>
-      {stats && ( <div className={commonStyles.cardContainer}> <div className={commonStyles.card}> <h3>Total de Usuários Ativos</h3> <p className={commonStyles.statNumber}>{stats.totalUsers}</p> </div> <div className={commonStyles.card}> <h3>Total de Laboratórios Ativos</h3> <p className={commonStyles.statNumber}>{stats.totalLaboratories}</p> </div> <div className={commonStyles.card}> <h3>Total de Periféricos Ativos</h3> <p className={commonStyles.statNumber}>{stats.totalPeripherals}</p> </div> <div className={commonStyles.card}> <h3>Total de Agendamentos</h3> <p className={commonStyles.statNumber}>{stats.totalBookings}</p> </div> </div> )}
+      {/* Modais de Formulário e Lista de Periféricos */}
+      <Modal 
+        isOpen={showLabForm} 
+        onClose={() => setShowLabForm(false)} 
+        title={currentLaboratory ? 'Editar Laboratório' : 'Criar Novo Laboratório'}
+      >
+        <LaboratoryForm
+          lab={currentLaboratory}
+          onSave={onSaveLab}
+          onCancel={() => setShowLabForm(false)}
+          commonStyles={commonStyles}
+        />
+      </Modal>
+
+      <Modal 
+        isOpen={showPeripheralForm} 
+        onClose={() => setShowPeripheralForm(false)} 
+        title={currentPeripheral ? 'Editar Periférico' : 'Adicionar Novo Periférico'}
+      >
+        <PeripheralForm
+          peripheral={currentPeripheral}
+          onSave={onSavePeripheral}
+          onCancel={() => setShowPeripheralForm(false)}
+          commonStyles={commonStyles}
+        />
+      </Modal>
+
+      <Modal
+        isOpen={showManagePeripherals}
+        onClose={closePeripheralModal}
+        title={`Periféricos de: ${currentLaboratory?.name || 'Laboratório'}`}
+        maxWidth="800px"
+      >
+        <div className={styles.managementSection} style={{marginTop: 0, borderTop: 'none'}}>
+            {currentLaboratory ? (
+              <>
+                <button onClick={() => {setShowPeripheralForm(true); setCurrentPeripheral(null);}} className={commonStyles.createButton}>
+                  + Adicionar Novo Periférico
+                </button>
+                
+                {isPeripheralsLoading ? (
+                  <p className={commonStyles.noDataText}>Carregando periféricos...</p>
+                ) : (
+                  <ul className={styles.managementList}>
+                    {peripheralsOfCurrentLab.length > 0 ? (
+                      peripheralsOfCurrentLab.map((peripheral) => (
+                        <li key={peripheral.id} className={styles.managementCard}>
+                          <div className={styles.cardDetails}>
+                            <strong>{peripheral.name}</strong> (ID: {peripheral.id})
+                            <div className={styles.description}>{peripheral.description}</div>
+                            <div className={styles.meta}>
+                              Quantidade: {peripheral.quantity} | Status: {peripheral.active ? <span style={{color: 'var(--success-color)'}}>Ativo</span> : <span style={{color: 'var(--error-color)'}}>Inativo</span>}
+                            </div>
+                          </div>
+                          <div className={styles.cardActions}>
+                            <button onClick={() => {setShowPeripheralForm(true); setCurrentPeripheral(peripheral);}} className={commonStyles.editButton}>Editar</button>
+                            <button onClick={() => promptDeletePeripheral(peripheral)} className={commonStyles.deleteButton}>Desativar</button>
+                          </div>
+                        </li>
+                      ))
+                    ) : (
+                      <EmptyState message="Nenhum periférico cadastrado para este laboratório." />
+                    )}
+                  </ul>
+                )}
+              </>
+            ) : (
+              <p className={commonStyles.noDataText}>Laboratório não selecionado.</p>
+            )}
+        </div>
+      </Modal>
+
+      {/* Modal de Confirmação */}
+      <ConfirmModal
+        isOpen={confirmModalState.isOpen}
+        title={confirmModalState.title}
+        message={confirmModalState.message}
+        onCancel={closeConfirmModal}
+        onConfirm={handleConfirmAction}
+        confirmText="Sim, Desativar" // Você pode mudar isso se precisar (ex: "Sim, Deletar")
+        confirmButtonType="delete"
+      />
+
+      {/* ***** INÍCIO DO BLOCO RESTAURADO 1 ***** */}
+      {/* Cards de Stats */}
+      {stats && ( 
+        <div className={commonStyles.cardContainer}> 
+          <div className={commonStyles.card}> 
+            <h3>Total de Usuários Ativos</h3> 
+            <p className={commonStyles.statNumber}>{stats.totalUsers}</p> 
+          </div> 
+          <div className={commonStyles.card}> 
+            <h3>Total de Laboratórios Ativos</h3> 
+            <p className={commonStyles.statNumber}>{stats.totalLaboratories}</p> 
+          </div> 
+          <div className={commonStyles.card}> 
+            <h3>Total de Periféricos Ativos</h3> 
+            <p className={commonStyles.statNumber}>{stats.totalPeripherals}</p> 
+          </div> 
+          <div className={commonStyles.card}> 
+            <h3>Total de Agendamentos</h3> 
+            <p className={commonStyles.statNumber}>{stats.totalBookings}</p> 
+          </div> 
+        </div> 
+      )}
+      {/* ***** FIM DO BLOCO RESTAURADO 1 ***** */}
+      
+      {/* ***** INÍCIO DO BLOCO RESTAURADO 2 ***** */}
+      {/* Área Analítica */}
       <div id="analise" className={commonStyles.section} ref={el => sectionRefs.current['analise'] = el}> 
         <h3 className={commonStyles.sectionTitle}> 
           Área Analítica 
@@ -162,42 +332,67 @@ const AdminDashboard = ({
           </div> 
         )} 
       </div>
+      {/* ***** FIM DO BLOCO RESTAURADO 2 ***** */}
 
-      <BookingList id="pendentes" title="Agendamentos Pendentes de Aprovação" bookings={pendingBookings} showActions={true} isExpanded={showPendingBookingsSection} onToggleExpand={() => setShowPendingBookingsSection(!showPendingBookingsSection)} sectionRef={el => sectionRefs.current['pendentes'] = el} user={user} handleApproveRejectBooking={handleApproveRejectBooking} handleDeleteBooking={handleDeleteBooking} collapseIcon={collapseIcon} expandIcon={expandIcon} />
-      <BookingList id="todos-agendamentos" title="Todos os Agendamentos do Sistema" bookings={allBookings} showActions={true} forAdmin={true} isExpanded={showAllBookingsSection} onToggleExpand={() => setShowAllBookingsSection(!showAllBookingsSection)} sectionRef={el => sectionRefs.current['todos-agendamentos'] = el} user={user} handleApproveRejectBooking={handleApproveRejectBooking} handleDeleteBooking={handleDeleteBooking} collapseIcon={collapseIcon} expandIcon={expandIcon} />
-      <BookingList id="proximos-agendamentos" title="Próximos Agendamentos no Sistema" bookings={upcomingBookings} isExpanded={showUpcomingBookingsSection} onToggleExpand={() => setShowUpcomingBookingsSection(!showUpcomingBookingsSection)} sectionRef={el => sectionRefs.current['proximos-agendamentos'] = el} user={user} collapseIcon={collapseIcon} expandIcon={expandIcon} />
 
+      {/* Listas de Agendamento (com botão de deletar atualizado) */}
+      <BookingList 
+        id="pendentes" 
+        title="Agendamentos Pendentes de Aprovação" 
+        bookings={pendingBookings} 
+        showActions={true} 
+        isExpanded={showPendingBookingsSection} 
+        onToggleExpand={() => setShowPendingBookingsSection(!showPendingBookingsSection)} 
+        sectionRef={el => sectionRefs.current['pendentes'] = el} 
+        user={user} 
+        handleApproveRejectBooking={handleApproveRejectBooking} 
+        handleDeleteBooking={promptDeleteBooking} 
+        collapseIcon={collapseIcon} 
+        expandIcon={expandIcon} 
+      />
+      <BookingList 
+        id="todos-agendamentos" 
+        title="Todos os Agendamentos do Sistema" 
+        bookings={allBookings} 
+        showActions={true} 
+        forAdmin={true} 
+        isExpanded={showAllBookingsSection} 
+        onToggleExpand={() => setShowAllBookingsSection(!showAllBookingsSection)} 
+        sectionRef={el => sectionRefs.current['todos-agendamentos'] = el} 
+        user={user} 
+        handleApproveRejectBooking={handleApproveRejectBooking} 
+        handleDeleteBooking={promptDeleteBooking} 
+        collapseIcon={collapseIcon} 
+        expandIcon={expandIcon} 
+      />
+      <BookingList 
+        id="proximos-agendamentos" 
+        title="Próximos Agendamentos no Sistema" 
+        bookings={upcomingBookings} 
+        isExpanded={showUpcomingBookingsSection} 
+        onToggleExpand={() => setShowUpcomingBookingsSection(!showUpcomingBookingsSection)} 
+        sectionRef={el => sectionRefs.current['proximos-agendamentos'] = el} 
+        user={user} 
+        collapseIcon={collapseIcon} 
+        expandIcon={expandIcon} 
+      />
+
+      
+      {/* SEÇÃO DE GERENCIAMENTO (com botões de delete atualizados) */}
       <div id="gerenciamento" className={commonStyles.section} ref={el => sectionRefs.current['gerenciamento'] = el}>
           <h3 className={commonStyles.sectionTitle}>
-              Gerenciamento de Laboratórios e Periféricos
+              Gerenciamento de Laboratórios
           </h3>
           <div className={commonStyles.buttonGroup}>
             <button
               className={commonStyles.simpleActionButton}
               onClick={() => {
                 setShowManageLabs(!showManageLabs);
-                setShowManagePeripherals(false); 
-                setShowLabForm(false);
                 setCurrentLaboratory(null);
-                setCurrentPeripheral(null);
-                setShowPeripheralForm(false);
+                setShowLabForm(false);
               }}
             >
               {showManageLabs ? 'Ocultar Gerenciamento de Labs' : 'Gerenciar Laboratórios'}
-            </button>
-            <button
-              className={commonStyles.simpleActionButton}
-              style={{marginLeft: '1rem'}}
-              onClick={() => {
-                setShowManagePeripherals(!showManagePeripherals);
-                setShowManageLabs(false); 
-                setShowLabForm(false);
-                setCurrentLaboratory(null); 
-                setCurrentPeripheral(null);
-                setShowPeripheralForm(false);
-              }}
-            >
-              {showManagePeripherals ? 'Ocultar Gerenciamento de Periféricos' : 'Gerenciar Periféricos'}
             </button>
           </div>
 
@@ -208,28 +403,21 @@ const AdminDashboard = ({
                 + Criar Novo Laboratório
               </button>
 
-              {showLabForm && (
-                <LaboratoryForm
-                  lab={currentLaboratory}
-                  onSave={handleCreateOrUpdateLab}
-                  onCancel={() => setShowLabForm(false)}
-                  commonStyles={commonStyles}
-                />
-              )}
-
-              <ul className={commonStyles.list}>
+              <ul className={styles.managementList}>
                 {allLaboratories.length > 0 ? (
                   allLaboratories.map((lab) => (
-                    <li key={lab.id} className={commonStyles.listItem}>
-                      <strong>{lab.name}</strong> (ID: {lab.id})<br />
-                      Descrição: {lab.description}<br />
-                      Capacidade: {lab.capacity}<br />
-                      Localização: {lab.location}<br />
-                      Status: {lab.active ? <span style={{color: 'var(--success-color)'}}>Ativo</span> : <span style={{color: 'var(--error-color)'}}>Inativo</span>}
-                      <div className={commonStyles.buttonGroup} style={{justifyContent: 'flex-end', marginTop: '0.8rem'}}>
+                    <li key={lab.id} className={styles.managementCard}>
+                      <div className={styles.cardDetails}>
+                        <strong>{lab.name}</strong> (ID: {lab.id})
+                        <div className={styles.description}>{lab.description}</div>
+                        <div className={styles.meta}>
+                          Capacidade: {lab.capacity} | Local: {lab.location} | Status: {lab.active ? <span style={{color: 'var(--success-color)'}}>Ativo</span> : <span style={{color: 'var(--error-color)'}}>Inativo</span>}
+                        </div>
+                      </div>
+                      <div className={styles.cardActions}>
                         <button onClick={() => {setShowLabForm(true); setCurrentLaboratory(lab);}} className={commonStyles.editButton}>Editar</button>
-                        <button onClick={() => handleDeleteLab(lab.id)} className={commonStyles.deleteButton}>Desativar</button>
-                        <button onClick={() => handleViewPeripherals(lab)} className={commonStyles.viewPeripheralsButton}>Ver Periféricos</button>
+                        <button onClick={() => promptDeleteLab(lab)} className={commonStyles.deleteButton}>Desativar</button>
+                        <button onClick={() => handleViewPeripherals(lab)} className={commonStyles.viewPeripheralsButton}>Periféricos</button>
                       </div>
                     </li>
                   ))
@@ -237,56 +425,6 @@ const AdminDashboard = ({
                   <EmptyState message="Nenhum laboratório cadastrado." />
                 )}
               </ul>
-            </div>
-          )}
-
-          {showManagePeripherals && (
-            <div className={styles.managementSection}>
-              {currentLaboratory ? (
-                <>
-                  <h4 className={commonStyles.subSectionTitle}>Periféricos do Laboratório: {currentLaboratory.name} (ID: {currentLaboratory.id})</h4>
-                  <button onClick={() => {setShowPeripheralForm(true); setCurrentPeripheral(null);}} className={commonStyles.createButton}>
-                    + Adicionar Novo Periférico a {currentLaboratory.name}
-                  </button>
-                  <button onClick={() => {setShowManagePeripherals(false); setCurrentLaboratory(null);}} className={commonStyles.backButton}>
-                    ← Voltar
-                  </button>
-
-                  {showPeripheralForm && (
-                    <PeripheralForm
-                      peripheral={currentPeripheral}
-                      onSave={handleCreateOrUpdatePeripheral}
-                      onCancel={() => setShowPeripheralForm(false)}
-                      commonStyles={commonStyles}
-                    />
-                  )}
-                  
-                  {isPeripheralsLoading ? (
-                    <p className={commonStyles.noDataText}>Carregando periféricos...</p>
-                  ) : (
-                    <ul className={commonStyles.list}>
-                      {peripheralsOfCurrentLab.length > 0 ? (
-                        peripheralsOfCurrentLab.map((peripheral) => (
-                          <li key={peripheral.id} className={commonStyles.listItem}>
-                            <strong>{peripheral.name}</strong> (ID: {peripheral.id})<br />
-                            Descrição: {peripheral.description}<br />
-                            Quantidade: {peripheral.quantity}<br />
-                            Status: {peripheral.active ? <span style={{color: 'var(--success-color)'}}>Ativo</span> : <span style={{color: 'var(--error-color)'}}>Inativo</span>}
-                            <div className={commonStyles.buttonGroup} style={{justifyContent: 'flex-end', marginTop: '0.8rem'}}>
-                              <button onClick={() => {setShowPeripheralForm(true); setCurrentPeripheral(peripheral);}} className={commonStyles.editButton}>Editar</button>
-                              <button onClick={() => handleDeletePeripheral(peripheral.id)} className={commonStyles.deleteButton}>Desativar</button>
-                            </div>
-                          </li>
-                        ))
-                      ) : (
-                        <EmptyState message="Nenhum periférico cadastrado para este laboratório." />
-                      )}
-                    </ul>
-                  )}
-                </>
-              ) : (
-                <p className={commonStyles.noDataText}>Selecione um laboratório para gerenciar seus periféricos, ou volte e gerencie laboratórios primeiro.</p>
-              )}
             </div>
           )}
         </div>

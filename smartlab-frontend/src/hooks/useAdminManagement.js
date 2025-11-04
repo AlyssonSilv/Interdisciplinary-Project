@@ -1,9 +1,8 @@
 // smartlab-frontend/src/hooks/useAdminManagement.js
 import { useState } from 'react';
 import api from '../api/api';
-import { toast } from 'react-toastify'; // <- 1. IMPORTAR
+import { toast } from 'react-toastify'; 
 
-// Não precisamos mais de 'setFeedbackMessage'
 export const useAdminManagement = (refreshDashboardData) => {
   const [showManageLabs, setShowManageLabs] = useState(false);
   const [showManagePeripherals, setShowManagePeripherals] = useState(false);
@@ -12,38 +11,39 @@ export const useAdminManagement = (refreshDashboardData) => {
   const [showLabForm, setShowLabForm] = useState(false);
   const [showPeripheralForm, setShowPeripheralForm] = useState(false);
   const [peripheralsOfCurrentLab, setPeripheralsOfCurrentLab] = useState([]);
-  const [isPeripheralsLoading, setIsPeripheralsLoading] = useState(false); // Loading para lista de periféricos
+  const [isPeripheralsLoading, setIsPeripheralsLoading] = useState(false);
 
   const handleCreateOrUpdateLab = async (labData) => {
     try {
       if (labData.id) {
         await api.put(`/laboratories/${labData.id}`, labData);
-        toast.success('Laboratório atualizado com sucesso!'); // <- 2. MUDAR
+        toast.success('Laboratório atualizado com sucesso!');
       } else {
         await api.post('/laboratories', labData);
-        toast.success('Laboratório criado com sucesso!'); // <- 2. MUDAR
+        toast.success('Laboratório criado com sucesso!');
       }
       setShowLabForm(false);
       setCurrentLaboratory(null);
       refreshDashboardData();
     } catch (err) {
       const errorMsg = err.response?.data?.message || err.message || "Erro desconhecido";
-      toast.error(`Erro ao salvar laboratório: ${errorMsg}`); // <- 2. MUDAR
+      toast.error(`Erro ao salvar laboratório: ${errorMsg}`);
       console.error('Erro ao salvar laboratório:', err);
     }
   };
 
   const handleDeleteLab = async (labId) => {
-    if (!window.confirm('Tem certeza que deseja DESATIVAR este laboratório? Isso o tornará indisponível para novos agendamentos.')) {
-      return;
-    }
+    // 1. REMOVIDO O 'window.confirm' DAQUI
+    // if (!window.confirm('...')) {
+    //       return;
+    // }
     try {
       await api.delete(`/laboratories/${labId}`);
-      toast.success('Laboratório desativado com sucesso!'); // <- 2. MUDAR
+      toast.success('Laboratório desativado com sucesso!');
       refreshDashboardData();
     } catch (err) {
       const errorMsg = err.response?.data?.message || err.message || "Erro desconhecido";
-      toast.error(`Erro ao desativar laboratório: ${errorMsg}`); // <- 2. MUDAR
+      toast.error(`Erro ao desativar laboratório: ${errorMsg}`);
       console.error('Erro ao desativar laboratório:', err);
     }
   };
@@ -51,54 +51,55 @@ export const useAdminManagement = (refreshDashboardData) => {
   const handleViewPeripherals = async (lab) => {
     setCurrentLaboratory(lab);
     setShowManagePeripherals(true);
-    setIsPeripheralsLoading(true); // Ativa o loading
+    setIsPeripheralsLoading(true);
     try {
       const response = await api.get(`/laboratories/${lab.id}/peripherals`);
       setPeripheralsOfCurrentLab(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
       const errorMsg = err.response?.data?.message || err.message || "Erro desconhecido";
-      toast.error(`Erro ao carregar periféricos: ${errorMsg}`); // <- 2. MUDAR
+      toast.error(`Erro ao carregar periféricos: ${errorMsg}`);
       console.error('Erro ao carregar periféricos:', err);
       setPeripheralsOfCurrentLab([]);
     } finally {
-      setIsPeripheralsLoading(false); // Desativa o loading
+      setIsPeripheralsLoading(false);
     }
   };
 
   const handleCreateOrUpdatePeripheral = async (peripheralData) => {
     if (!currentLaboratory) {
-      toast.error('Erro: Nenhum laboratório selecionado.'); // <- 2. MUDAR
+      toast.error('Erro: Nenhum laboratório selecionado.');
       return;
     }
     try {
       if (peripheralData.id) {
         await api.put(`/laboratories/peripherals/${peripheralData.id}`, peripheralData);
-        toast.success('Periférico atualizado com sucesso!'); // <- 2. MUDAR
+        toast.success('Periférico atualizado com sucesso!');
       } else {
         await api.post(`/laboratories/${currentLaboratory.id}/peripherals`, peripheralData);
-        toast.success('Periférico adicionado com sucesso!'); // <- 2. MUDAR
+        toast.success('Periférico adicionado com sucesso!');
       }
       setShowPeripheralForm(false);
       setCurrentPeripheral(null);
       handleViewPeripherals(currentLaboratory); // Recarrega a lista
     } catch (err) {
       const errorMsg = err.response?.data?.message || err.message || "Erro desconhecido";
-      toast.error(`Erro ao salvar periférico: ${errorMsg}`); // <- 2. MUDAR
+      toast.error(`Erro ao salvar periférico: ${errorMsg}`);
       console.error('Erro ao salvar periférico:', err);
     }
   };
 
   const handleDeletePeripheral = async (peripheralId) => {
-    if (!window.confirm('Tem certeza que deseja DESATIVAR este periférico?')) {
-      return;
-    }
+    // 2. REMOVIDO O 'window.confirm' DAQUI
+    // if (!window.confirm('...')) {
+    //       return;
+    // }
     try {
       await api.delete(`/laboratories/peripherals/${peripheralId}`);
-      toast.success('Periférico desativado com sucesso!'); // <- 2. MUDAR
+      toast.success('Periférico desativado com sucesso!');
       handleViewPeripherals(currentLaboratory); // Recarrega a lista
     } catch (err) {
       const errorMsg = err.response?.data?.message || err.message || "Erro desconhecido";
-      toast.error(`Erro ao desativar periférico: ${errorMsg}`); // <- 2. MUDAR
+      toast.error(`Erro ao desativar periférico: ${errorMsg}`);
       console.error('Erro ao desativar periférico:', err);
     }
   };
@@ -111,7 +112,7 @@ export const useAdminManagement = (refreshDashboardData) => {
     showLabForm, setShowLabForm,
     showPeripheralForm, setShowPeripheralForm,
     peripheralsOfCurrentLab,
-    isPeripheralsLoading, // <- 3. RETORNAR NOVO ESTADO
+    isPeripheralsLoading,
     handleCreateOrUpdateLab,
     handleDeleteLab,
     handleViewPeripherals,

@@ -1,0 +1,91 @@
+/* smartlab-frontend/src/components/ui/Modal.module.css */
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.modal {
+  background-color: var(--bg-color-alt);
+  color: var(--text-color);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px var(--shadow-color);
+  width: 100%;
+  max-width: 500px; /* Largura máxima do modal */
+  border: 1px solid var(--border-color);
+  
+  /* Animação de entrada */
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text-color);
+  text-shadow: 0 0 8px var(--shadow-color-light);
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text-color-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.closeButton:hover {
+  color: var(--error-color);
+  transform: scale(1.1);
+}
+
+.modalBody {
+  padding: 1.5rem;
+  max-height: 70vh; /* Permite scroll se o formulário for longo */
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsividade para o modal */
+@media (max-width: 768px) {
+  .modal {
+    max-width: 95%;
+  }
+  .modalBody {
+    padding: 1.2rem;
+  }
+  .title {
+    font-size: 1.2rem;
+  }
+}
