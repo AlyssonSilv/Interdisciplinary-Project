@@ -30,8 +30,8 @@
 
 /* 2. Atualizamos a classe .logo com os novos efeitos */
 .logo {
-  width: 120px; /* Um pouco maior para mais destaque */
-  height: 120px;
+  width: 300px; /* Um pouco maior para mais destaque */
+  height: 150px;
   margin-bottom: 1rem;
   object-fit: contain;
   
@@ -52,7 +52,7 @@
 }
 
 .title {
-  font-size: 2.5rem;
+  font-size: 2rem;
   margin-bottom: 2rem;
   color: var(--text-color); /* Conectado ao tema */
   text-shadow: 0 0 10px var(--shadow-color-light); /* Conectado ao tema */

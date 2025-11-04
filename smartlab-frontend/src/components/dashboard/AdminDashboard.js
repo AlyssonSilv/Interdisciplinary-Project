@@ -171,6 +171,8 @@ const AdminDashboard = ({
         isOpen={showLabForm} 
         onClose={() => setShowLabForm(false)} 
         title={currentLaboratory ? 'Editar Laboratório' : 'Criar Novo Laboratório'}
+        // MODIFICADO: Adicionado zIndex para sobreposição
+        zIndex={2001} 
       >
         <LaboratoryForm
           lab={currentLaboratory}
@@ -184,6 +186,8 @@ const AdminDashboard = ({
         isOpen={showPeripheralForm} 
         onClose={() => setShowPeripheralForm(false)} 
         title={currentPeripheral ? 'Editar Periférico' : 'Adicionar Novo Periférico'}
+        // MODIFICADO: Adicionado zIndex para sobreposição
+        zIndex={2001} 
       >
         <PeripheralForm
           peripheral={currentPeripheral}
@@ -198,6 +202,8 @@ const AdminDashboard = ({
         onClose={closePeripheralModal}
         title={`Periféricos de: ${currentLaboratory?.name || 'Laboratório'}`}
         maxWidth="800px"
+        // MODIFICADO: Adicionado zIndex base
+        zIndex={2000} 
       >
         <div className={styles.managementSection} style={{marginTop: 0, borderTop: 'none'}}>
             {currentLaboratory ? (
@@ -250,7 +256,6 @@ const AdminDashboard = ({
       />
 
       {/* ***** INÍCIO DO BLOCO RESTAURADO 1 ***** */}
-      {/* Cards de Stats */}
       {stats && ( 
         <div className={commonStyles.cardContainer}> 
           <div className={commonStyles.card}> 

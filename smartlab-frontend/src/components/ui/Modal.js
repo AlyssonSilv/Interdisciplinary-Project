@@ -2,8 +2,8 @@
 import React from 'react';
 import styles from './Modal.module.css';
 
-// 1. Adicionamos a prop 'maxWidth' e definimos um padrão
-const Modal = ({ isOpen, onClose, title, children, maxWidth = '500px' }) => {
+// MODIFICADO: Adicionamos a prop 'zIndex'
+const Modal = ({ isOpen, onClose, title, children, maxWidth = '500px', zIndex }) => {
   if (!isOpen) {
     return null;
   }
@@ -13,7 +13,12 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = '500px' }) => {
   };
 
   return (
-    <div className={styles.backdrop} onClick={onClose}>
+    // MODIFICADO: Aplicamos o zIndex no backdrop
+    <div 
+      className={styles.backdrop} 
+      onClick={onClose} 
+      style={{ maxWidth: '100%', zIndex }} // Aplicamos zIndex aqui
+    >
       {/* 2. Aplicamos o maxWidth dinamicamente via style */}
       <div 
         className={styles.modal} 

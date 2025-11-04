@@ -136,15 +136,19 @@
 }
 
 /* --- Botões Base --- */
+/* Esta classe serve apenas como referência de estilo, 
+   mas suas propriedades foram copiadas para as classes abaixo para evitar o erro 'composes' */
 .buttonBase {
   border: none;
   border-radius: 6px;
-  padding: 0.5rem 0.9rem;
-  cursor: pointer;
-  font-size: 0.85em;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em; 
   font-weight: bold;
+  cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
+  min-width: 110px; 
+  text-align: center;
 }
 
 .buttonBase:hover {
@@ -161,110 +165,253 @@
 }
 
 /* --- Variantes de Botão --- */
+/* NOTA: Para evitar o erro 'composes', as propriedades de .buttonBase foram copiadas para cá. */
 .submitButton {
-  composes: buttonBase;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
   padding: 0.8rem 1.6rem;
   font-size: 1rem;
   margin-top: 1.2rem;
   background-color: var(--success-color);
   color: var(--primary-text-color);
+  min-width: auto; /* Permite que ele se expanda no formulário */
 }
 .submitButton:hover {
+  transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
 }
 
 .approveButton {
-  composes: buttonBase;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
+  min-width: 110px;
   background-color: var(--success-color);
   color: white;
 }
 .approveButton:hover {
+  transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(39, 174, 96, 0.4);
 }
 
 .rejectButton {
-  composes: buttonBase;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+
+  min-width: 110px;
   background-color: var(--error-color);
   color: white;
 }
 .rejectButton:hover {
+  transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(235, 87, 87, 0.4);
 }
 
 .cancelButton {
-  composes: buttonBase;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
+  min-width: 110px;
   background-color: var(--cancel-color);
   color: var(--warning-text-color);
 }
 .cancelButton:hover {
+  transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(242, 201, 76, 0.4);
 }
 
 .deleteButton {
-  composes: buttonBase;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
+  min-width: 110px;
   background-color: var(--error-color);
   color: white;
 }
 .deleteButton:hover {
+  transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(235, 87, 87, 0.4);
 }
 
 .editButton {
-  composes: buttonBase;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
+  min-width: 110px;
   background-color: var(--primary-color);
   color: white;
 }
+.editButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow-color-light);
+}
 
 .viewPeripheralsButton {
-  composes: buttonBase;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
   background-color: #56CCF2; /* Cor específica */
   color: #1F2933;
+  min-width: 120px; /* Um pouco maior para o texto caber */
 }
 .viewPeripheralsButton:hover {
+  transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(86, 204, 242, 0.4);
 }
 
 .simpleActionButton {
-  composes: buttonBase;
-  padding: 0.7rem 1.3rem;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
   background-color: var(--primary-color);
   color: var(--primary-text-color);
-  font-size: 0.95em;
   margin-top: 0.8rem;
+  min-width: auto;
+}
+.simpleActionButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow-color-light);
 }
 
 .createButton {
-  composes: buttonBase;
-  padding: 0.7rem 1.3rem;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
   background-color: var(--success-color);
   color: white;
-  font-size: 0.95em;
   margin-top: 1.2rem;
   margin-bottom: 0.8rem;
+  min-width: auto;
 }
 .createButton:hover {
+  transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
 }
 
 .backButton {
-  composes: buttonBase;
-  padding: 0.5rem 0.9rem;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+  
   background-color: #9B51E0; /* Cor específica */
   color: white;
-  font-size: 0.85em;
   margin: 0.8rem 0;
+  min-width: 110px;
 }
 .backButton:hover {
+   transform: translateY(-2px);
    box-shadow: 0 4px 10px rgba(155, 81, 224, 0.4);
 }
 
 .toggleFormButton {
-  composes: buttonBase;
-  padding: 0.7rem 1.3rem;
+  /* COPIADO de .buttonBase */
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem; 
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+  /* FIM DA CÓPIA */
+
   background-color: var(--primary-color);
   color: var(--primary-text-color);
-  font-size: 0.95em;
   margin-bottom: 1.2rem;
+  min-width: auto;
+}
+.toggleFormButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow-color-light);
 }
 
 .toggleSectionButton {
@@ -333,5 +480,21 @@
   }
   .card {
     padding: 1.2rem;
+  }
+  
+  /* Ajusta o tamanho dos botões nas telas menores para melhor toque */
+  .buttonBase,
+  .approveButton,
+  .rejectButton,
+  .cancelButton,
+  .deleteButton,
+  .editButton,
+  .backButton {
+    min-width: 90px;
+    padding: 0.6rem 1rem;
+  }
+  
+  .viewPeripheralsButton {
+    min-width: 100px;
   }
 }

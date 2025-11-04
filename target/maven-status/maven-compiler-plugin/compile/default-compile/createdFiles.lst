@@ -5,11 +5,13 @@ com\labmanager\controller\BookingController.class
 com\labmanager\service\DashboardService.class
 com\labmanager\dto\LoginResponse.class
 com\labmanager\controller\AuthController$SignUpRequest.class
+com\labmanager\dto\AnalyticsResponseDto.class
 com\labmanager\dto\UserDto.class
 com\labmanager\model\User.class
 com\labmanager\model\Laboratory.class
 com\labmanager\repository\UserRepository.class
 com\labmanager\controller\AuthController.class
+com\labmanager\dto\ChartJsDataDto.class
 com\labmanager\model\Peripheral.class
 com\labmanager\security\JwtAuthenticationFilter.class
 com\labmanager\dto\BookingResponseDto.class
@@ -26,6 +28,7 @@ com\labmanager\dto\BookingPeripheralDto.class
 com\labmanager\security\JwtAuthenticationEntryPoint.class
 com\labmanager\service\LaboratoryService.class
 com\labmanager\controller\LaboratoryController.class
+com\labmanager\dto\ChartJsDatasetDto.class
 com\labmanager\repository\BookingPeripheralRepository.class
 com\labmanager\dto\LoginRequest.class
 com\labmanager\dto\BookingRequest.class

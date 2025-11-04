@@ -2,7 +2,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import styles from './Login.module.css'; // 1. Importar o CSS Module
-import logo from './assets/smartlab-logo.png';// 2. Importar o logo (ajuste este caminho se usar outro logo)
+// ALTERADO: Atualiza o nome do arquivo importado para logo.png
+import logo from './assets/logo.png';// 2. Importar o logo (ajuste este caminho se usar outro logo)
 
 const Login = ({ onLoginSuccess, onNavigateToRegister }) => {
   const [ra, setRa] = useState('');
@@ -41,7 +42,7 @@ const Login = ({ onLoginSuccess, onNavigateToRegister }) => {
     // 3. Usar 'className' com os 'styles' importados
     <div className={styles.container}>
       <img src={logo} alt="SmartLab Logo" className={styles.logo} />
-      <h2 className={styles.title}>Login - SmartLab</h2>
+      <h2 className={styles.title}>Login</h2>
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formGroup}>
           <label htmlFor="loginRa" className={styles.label}>RA:</label>

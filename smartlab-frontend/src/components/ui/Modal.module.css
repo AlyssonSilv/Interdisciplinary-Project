@@ -7,7 +7,8 @@
   width: 100%;
   height: 100%;
   background-color: rgba(0, 0, 0, 0.6);
-  z-index: 1999;
+  /* z-index: 1999; <-- REMOVIDO/COMENTADO PARA SER DINÂMICO */
+  z-index: initial; /* Define um valor inicial, que será sobrescrito pelo style */
   display: flex;
   align-items: center;
   justify-content: center;
