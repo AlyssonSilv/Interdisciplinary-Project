@@ -52,7 +52,7 @@
 }
 
 .title {
-  font-size: 2rem;
+  font-size: 2rem; /*alterando as fontes do titulo*/
   margin-bottom: 2rem;
   color: var(--text-color); /* Conectado ao tema */
   text-shadow: 0 0 10px var(--shadow-color-light); /* Conectado ao tema */
